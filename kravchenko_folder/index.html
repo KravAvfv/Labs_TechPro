@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота 4</title>
+    <style>
+        /* Підсвічування чисел кратних 5 */
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            width: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Програма створить таблицю з випадковими числами від 0 до 99 (де N задає користувач)</h1>
+
+    <input id="number" type="number" min="1" placeholder="Уведіть кількість стовпців та рядків">
+    <button id="create">Створити таблицю</button>
+    <button id="sort">Сортувати рядки за зростанням</button>
+
+    <div id="tableContainer"></div>
+
+<script>
+let myTable = '';
+function createTable(num) {
+    myTable = '<table border="1" cellpadding="5">';
+    for (let i = 0; i < num; i++) {
+        myTable += '<tr>';
+        for (let j = 0; j < num; j++) {
+            let randomNum = Math.floor(Math.random() * 100);
+            let cellClass = (randomNum % 5 === 0) ? 'class="highlight"' : '';
+            myTable += `<td ${cellClass}>${randomNum}</td>`;
+        }
+        myTable += '</tr>';
+    }
+    myTable += '</table>';
+    document.getElementById("tableContainer").innerHTML = myTable;
+}
+function sortTable() {
+const container = document.getElementById('tableContainer');
+const table = container.querySelector('table');
+    if (!table) return;
+
+    const rows = Array.from(table.rows);
+    rows.forEach(row => {
+        const cells = Array.from(row.cells)
+            .map(cell => Number(cell.textContent))
+            .sort((a, b) => a - b);
+        row.innerHTML = cells.map(num => {
+            let cellClass = (num % 5 === 0) ? 'class="highlight"' : '';
+            return `<td ${cellClass}>${num}</td>`;
+        }).join('');
+    });
+}
+
+document.getElementById('create').onclick = function() {
+    const n = Number(document.getElementById('number').value);
+    if (!n || n <= 0) {
+        alert("Будь ласка, введіть додатнє ціле число");
+        return;
+    }
+    createTable(n);
+};
+document.getElementById('sort').onclick = function() {
+    sortTable();
+};
+</script>
+
+</body>
+</html>
